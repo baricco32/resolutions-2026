@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+  <meta name="theme-color" content="#b08968" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Résolutions 2026</title>
+  <style>
+    :root {
+      --wood-bg-1: #fbf5ea;
+      --wood-bg-2: #f3eadc;
+      --wood-bg-3: #efe3d3;
+      --wood-card: #fffaf2;
+      --wood-border: #e5d7c4;
+      --wood-text-main: #2b241f;
+      --wood-text-soft: #5b4a3c;
+      --accent: #b08968;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      color: var(--wood-text-main);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.70), rgba(255,255,255,0.00) 55%),
+        linear-gradient(180deg, var(--wood-bg-1) 0%, var(--wood-bg-2) 45%, var(--wood-bg-3) 100%);
+    }
+
+    /* Subtle wood grain overlay */
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: 0.18;
+      mix-blend-mode: multiply;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(124,72,24,0.12) 0px, rgba(124,72,24,0.12) 1px, rgba(124,72,24,0.00) 9px),
+        repeating-linear-gradient(0deg, rgba(124,72,24,0.10) 0px, rgba(124,72,24,0.10) 1px, rgba(124,72,24,0.00) 16px),
+        radial-gradient(circle at 18% 28%, rgba(124,72,24,0.12), rgba(124,72,24,0.00) 46%),
+        radial-gradient(circle at 82% 72%, rgba(124,72,24,0.10), rgba(124,72,24,0.00) 56%);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--wood-text-soft);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid var(--wood-border);
+      background: rgba(255,250,242,0.85);
+      color: var(--wood-text-main);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover { filter: brightness(0.98); }
+
+    .btn-accent {
+      border-color: rgba(176,137,104,0.55);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+    }
+
+    .layout {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: rgba(255,250,242,0.78);
+      border: 1px solid rgba(229,215,196,0.8);
+      border-radius: 20px;
+      padding: 14px 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(229,215,196,0.55);
+      overflow: hidden;
+    }
+
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(176,137,104,0.9), rgba(110,86,64,0.85));
+      border-radius: 999px;
+      transition: width 200ms ease;
+    }
+
+    .badge {
+      border: 1px solid rgba(229,215,196,0.9);
+      background: rgba(255,246,234,0.85);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      color: var(--wood-text-soft);
+      white-space: nowrap;
+    }
+
+    .category {
+      margin-top: 6px;
+    }
+
+    .category-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .category-title {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .items {
+      display: grid;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(229,215,196,0.8);
+      background: rgba(255,250,242,0.78);
+      cursor: pointer;
+      transition: box-shadow 120ms ease, transform 120ms ease;
+    }
+
+    .item:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      transform: translateY(-1px);
+    }
+
+    .item input {
+      margin-top: 2px;
+      transform: scale(1.15);
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .item.done {
+      border-color: rgba(76,175,80,0.35);
+      background: rgba(76,175,80,0.08);
+    }
+
+    .item.done .text {
+      color: var(--wood-text-soft);
+      text-decoration: line-through;
+    }
+
+    .text {
+      line-height: 1.35;
+      font-size: 0.98rem;
+    }
+
+    footer {
+      text-align: center;
+      margin: 22px 0 10px;
+      color: var(--wood-text-soft);
+      font-size: 0.82rem;
+    }
+
+    @media (min-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Résolutions 2026</h1>
+        <p class="subtitle">Checklist personnelle — coche/décoche au fil de l’année.</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn-accent" id="btnExport" type="button">Exporter</button>
+        <button id="btnReset" type="button">Réinitialiser</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="card">
+        <div style="font-weight:700;">Progression</div>
+        <div class="progress-row">
+          <div class="bar" aria-label="progression">
+            <div id="globalBar"></div>
+          </div>
+          <div class="badge" id="globalBadge">0/0</div>
+        </div>
+      </div>
+
+      <div id="app"></div>
+
+      <footer>Autosauvegarde locale activée (sur cet appareil/navigateur).</footer>
+    </div>
+  </div>
+
+  <script>
+    const DATA = [
+      { id: "sante", title: "Santé & énergie", items: [
+        "Reprendre une activité physique régulière, principalement du cardio à domicile",
+        "Écouter mon corps et accompagner la baisse de mes traitements sans me brusquer",
+        "Privilégier la continuité plutôt que la performance",
+      ]},
+      { id: "autonomie", title: "Autonomie", items: [
+        "Obtenir mon permis de conduire",
+        "Lever une contrainte majeure pour ma vie professionnelle et personnelle",
+      ]},
+      { id: "rythme", title: "Rythme de vie", items: [
+        "Améliorer mon sommeil en adoptant un rythme plus stable",
+        "Réduire le temps passé sur les réseaux sociaux, en particulier le scrolling automatique",
+        "Mettre en place un rituel du soir plus sain",
+      ]},
+      { id: "habitudes", title: "Habitudes personnelles", items: [
+        "Reprendre l’habitude de lire régulièrement, notamment avant de dormir",
+        "Consacrer du temps à des activités qui nourrissent ma réflexion et ma curiosité",
+      ]},
+      { id: "etudes", title: "Études & transition professionnelle", items: [
+        "Finaliser mon Master 2 et mon alternance dans de bonnes conditions",
+        "Approfondir sérieusement mes connaissances sur l’IA et la RSE",
+        "Préparer activement mon entrée dans la vie professionnelle",
+      ]},
+      { id: "relations", title: "Relations & posture", items: [
+        "Développer mes soft skills, en particulier le leadership",
+        "Gagner en assurance, en présence et en crédibilité",
+        "Prendre davantage ma place dans les échanges professionnels",
+      ]},
+      { id: "image", title: "Image & confiance", items: [
+        "Soigner mon style vestimentaire et mon apparence générale",
+        "Installer une routine d’exercices physiques réguliers",
+        "Faire du vélo plusieurs fois par semaine pour entretenir ma condition physique",
+        "Renforcer ma confiance en moi à travers des habitudes concrètes et durables",
+      ]},
+    ];
+
+    const STORAGE_KEY = "resolutions_2026_html_v2";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // ignore
+      }
+    }
+
+    let state = loadState();
+
+    const app = document.getElementById("app");
+    const globalBar = document.getElementById("globalBar");
+    const globalBadge = document.getElementById("globalBadge");
+
+    function keyOf(catId, idx) {
+      return catId + ":" + idx;
+    }
+
+    function computeCounts() {
+      let total = 0;
+      let done = 0;
+      for (const cat of DATA) {
+        total += cat.items.length;
+        for (let i = 0; i < cat.items.length; i++) {
+          if (state[keyOf(cat.id, i)]) done++;
+        }
+      }
+      return { total, done };
+    }
+
+    function setGlobalProgress() {
+      const { total, done } = computeCounts();
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      globalBar.style.width = pct + "%";
+      globalBadge.textContent = done + "/" + total;
+    }
+
+    function render() {
+      app.innerHTML = "";
+
+      for (const cat of DATA) {
+        const catWrap = document.createElement("div");
+        catWrap.className = "card category";
+
+        const head = document.createElement("div");
+        head.className = "category-head";
+
+        const title = document.createElement("h2");
+        title.className = "category-title";
+        title.textContent = cat.title;
+
+        // Category counts
+        let catDone = 0;
+        for (let i = 0; i < cat.items.length; i++) {
+          if (state[keyOf(cat.id, i)]) catDone++;
+        }
+        const catBadge = document.createElement("div");
+        catBadge.className = "badge";
+        catBadge.textContent = catDone + "/" + cat.items.length;
+
+        head.appendChild(title);
+        head.appendChild(catBadge);
+
+        const items = document.createElement("div");
+        items.className = "items";
+
+        cat.items.forEach((text, idx) => {
+          const k = keyOf(cat.id, idx);
+          const isOn = !!state[k];
+
+          const row = document.createElement("label");
+          row.className = "item" + (isOn ? " done" : "");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isOn;
+
+          const span = document.createElement("div");
+          span.className = "text";
+          span.textContent = text;
+
+          cb.addEventListener("change", () => {
+            state[k] = cb.checked;
+            saveState(state);
+            render();
+          });
+
+          row.appendChild(cb);
+          row.appendChild(span);
+          items.appendChild(row);
+        });
+
+        catWrap.appendChild(head);
+        catWrap.appendChild(items);
+        app.appendChild(catWrap);
+      }
+
+      setGlobalProgress();
+    }
+
+    // Buttons
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state = {};
+      saveState(state);
+      render();
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const payload = {
+        meta: { name: "Résolutions 2026", version: 2, exportedAt: new Date().toISOString() },
+        checked: state,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resolutions-2026.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    render();
+  </script>
+
+  <script>
+    // PWA: offline cache (works when served via http/https)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
